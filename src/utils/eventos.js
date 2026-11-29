@@ -29,11 +29,15 @@ export function manejarSeleccionPokemon(evento) {
 export function aplicarFiltros(evento, pokemons) {
   evento.preventDefault();
   const campos = evento.currentTarget.elements;
+  const nombre = campos.namedItem('nombre').value;
+  const tipo = campos.namedItem('tipo').value;
+  const alturaMin = campos.namedItem('alturaMin').value;
+  const pesoMax = campos.namedItem('pesoMax').value;
   const orden = campos.namedItem('orden').value;
   const direccion = campos.namedItem('direccion').value;
   //TODO: obtén el resto de campos, llama a la función filtrarYOrdenar y pasa el resultado a la función mostrarFilas
-
-  utilidadesPokemon.mostrarFilas(pokemons);
+  const pokemonsFiltrados = ejercicios.filtrarYOrdenar(pokemons, nombre, tipo, alturaMin, pesoMax, orden, direccion);
+  utilidadesPokemon.mostrarFilas(pokemonsFiltrados);
 }
 
 // Usa utilidadesPokemon.leerSeleccion(pokemons) para obtener las fichas marcadas.
@@ -42,6 +46,20 @@ export function aplicarFiltros(evento, pokemons) {
 // el resultado anterior con utilidadesPokemon.mostrarMensaje('').
 export function seleccionarPokemon(evento, pokemons) {
   // TODO: limita la selección y actualiza el resumen.
+  const seleccionados = utilidadesPokemon.leerSeleccion(pokemons);
+  if(seleccionados.length > 2){
+    evento.currentTarget.checked = false;
+    utilidadesPokemon.mostrarMensaje("Solo puedes seleccionar 2 pokemons")
+    return;
+  }
+  if(seleccionados < 2){
+    utilidadesPokemon.mostrarMensaje("Tienes que seleccionar 2 pokemons")
+    return;
+  }
+
+  utilidadesPokemon.mostrarSeleccion(seleccionados);
+  utilidadesPokemon.mostrarMensaje("");
+
 }
 
 // Usa utilidadesPokemon.leerSeleccion(pokemons). Pide dos Pokémon si faltan selecciones.
@@ -49,5 +67,21 @@ export function seleccionarPokemon(evento, pokemons) {
 // ('altura' o 'peso') y pasa el resultado a utilidadesPokemon.mostrarMensaje.
 export function compararSeleccion(criterio, pokemons) {
   // TODO: valida la selección y muestra el resultado.
-  utilidadesPokemon.mostrarMensaje('Ejercicio pendiente: comparar selección.');
+  const seleccionados = utilidadesPokemon.leerSeleccion(pokemons);
+
+  if(seleccionados.length < 2){
+    utilidadesPokemon.mostrarMensaje('Selecciona dos Pokémon para poder compararlos.');
+    return;
+  }
+
+  let mensaje = "";
+
+  if(criterio === 'altura'){
+    mensaje = ejercicios.compararAltura(seleccionados[0], seleccionados[1]);
+  }else if(criterio === 'peso'){
+    mensaje = ejercicios.compararPeso(seleccionados[0], seleccionados[1]);
+  }
+
+  utilidadesPokemon.mostrarMensaje(mensaje);
+
 }

@@ -9,6 +9,7 @@ function crearFila(fila) {
           type="checkbox"
           aria-label={'Seleccionar a ' + fila.nombre}
           id={'seleccion-' + fila.id}
+          onChange={eventos.manejarSeleccionPokemon}
         />
       </td>
       <th scope="row">{fila.nombre}</th>

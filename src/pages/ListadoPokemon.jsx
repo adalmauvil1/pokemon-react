@@ -20,7 +20,7 @@ export function ListadoPokemon() {
       </details>
 
       {/* TODO (onSubmit). Pasa al formulario la referencia a eventos.manejarEnvioFiltros. */}
-      <form className="filtros">
+      <form className="filtros" onSubmit={eventos.manejarEnvioFiltros}>
         <label>Nombre<input name="nombre" type="search" /></label>
         <label>Tipo
           <select name="tipo">
@@ -51,8 +51,8 @@ export function ListadoPokemon() {
         <p id="seleccion-pokemon" aria-live="polite">Seleccionados (0/2) · Ninguno</p>
         {/* TODO (onClick). Pasa la referencia a eventos.manejarCompararAltura al botón «Comparar altura»
             y la referencia a eventos.manejarCompararPeso al botón «Comparar peso». */}
-        <button type="button">Comparar altura</button>
-        <button type="button">Comparar peso</button>
+        <button type="button" onClick={eventos.manejarCompararAltura}>Comparar altura</button>
+        <button type="button" onClick={eventos.manejarCompararPeso}>Comparar peso</button>
         <output id="resultado-comparacion" aria-live="polite" />
       </section>
 
